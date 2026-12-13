@@ -1,13 +1,8 @@
 import os
-f=os.listdir('/input')[0]
-t=open('/input/'+f).read().split()
-i=1;o=''
-while t[i:]:
- r,c=map(int,t[i:i+2]);i+=2
- w=c+1;g='#'*w+'#'.join(t[i:i+r])+'#'*w;i+=r
- d={g.find('S'):0};q=[*d]
- for x in q:
-  for y in(x-w,x+w,x-1,x+1):
-   if g[y]!='#'and y not in d:d[y]=d[x]+1;q+=y,
- o+=f"{d.get(g.find('E'),-1)}\n"
-open('/output/'+f[:-2]+'out','w').write(o)
+g=os.listdir('/input')[0];o=open('/input/'+g).read().split()[1:];p=open('/output/'+g[:-2]+'out','w')
+while o:
+ v=int(o[0]);h=int(o[1])+1;n='#'.join(o[2:v+2])+'#'*h;o=o[v+2:];r=[n.find('S')];s={r[0]: 0}
+ for a in r:
+  for i in a-h,a+h,a-1,a+1:
+    if n[i]>'#'and i not in s:s[i] =s[a]+1;r+=i,
+ print(s.get(n.find('E'), -1), file =p)
