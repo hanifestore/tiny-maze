@@ -1,10 +1,13 @@
 import os
-n=os.listdir('/input')[0]
-r=iter(open('/input/'+n).read().split()[1:]);c=''
-for d in r:
- o=int(next(r))+1;v='#'.join(next(r)for _ in range(int(d)))+'#'*o;s={v.find('S'):0};b=v.find('E');w=[*s]
- for i in w:
-  for a in(i+o,i-o,i+1,i-1):
-   if v[a]!='#'and a not in s:s[a]=s[i]+1;w+=[a]
- c+=f'{s.get(b,-1)}\n'
-open('/output/'+n[:-2]+'out','w').write(c)
+f=os.listdir('/input')[0]
+t=open('/input/'+f).read().split()
+i=1;o=''
+while t[i:]:
+ r,c=map(int,t[i:i+2]);i+=2
+ w=c+1;g='#'*w+'#'.join(t[i:i+r])+'#'*w;i+=r
+ d={g.find('S'):0};q=[*d]
+ for x in q:
+  for y in(x-w,x+w,x-1,x+1):
+   if g[y]!='#'and y not in d:d[y]=d[x]+1;q+=y,
+ o+=f"{d.get(g.find('E'),-1)}\n"
+open('/output/'+f[:-2]+'out','w').write(o)
